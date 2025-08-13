@@ -1,12 +1,20 @@
 package main
 
 import (
+	"fmt"
 	"os"
 	"os/exec"
 	"strings"
 	"testing"
 	"time"
 )
+
+func cleanupUnreadline() {
+	uid := os.Getuid()
+	sessionDir := fmt.Sprintf("/tmp/unreadline-%d", uid)
+	exec.Command("rm", "-rf", sessionDir).Run()
+	exec.Command("sh", "-c", "rm -f /tmp/unreadline-*").Run()
+}
 
 func TestUnreadlineBasicFunctionality(t *testing.T) {
 	// Test that we can import and use the PTY library
@@ -19,7 +27,7 @@ func TestUnreadlineBasicFunctionality(t *testing.T) {
 
 func TestUnreadlineCommandLineInterface(t *testing.T) {
 	// Clean up any existing sessions
-	exec.Command("rm", "-rf", "/tmp/unreadline*").Run()
+	cleanupUnreadline()
 
 	// Build the unreadline binary
 	cmd := exec.Command("go", "build", "-o", "unreadline-test", "cmd/unreadline/main.go")
@@ -58,12 +66,12 @@ func TestUnreadlineCommandLineInterface(t *testing.T) {
 	}
 
 	// Clean up
-	exec.Command("rm", "-rf", "/tmp/unreadline*").Run()
+	cleanupUnreadline()
 }
 
 func TestUnreadlineSessionConflict(t *testing.T) {
 	// Clean up
-	exec.Command("rm", "-rf", "/tmp/unreadline*").Run()
+	cleanupUnreadline()
 
 	// Build the unreadline binary
 	cmd := exec.Command("go", "build", "-o", "unreadline-test", "cmd/unreadline/main.go")
@@ -97,12 +105,12 @@ func TestUnreadlineSessionConflict(t *testing.T) {
 	// Clean up
 	cmd = exec.Command("./unreadline-test", "close")
 	cmd.Run() // Ignore errors
-	exec.Command("rm", "-rf", "/tmp/unreadline*").Run()
+	cleanupUnreadline()
 }
 
 func TestUnreadlineNamedSessions(t *testing.T) {
 	// Clean up
-	exec.Command("rm", "-rf", "/tmp/unreadline*").Run()
+	cleanupUnreadline()
 
 	// Build the unreadline binary
 	cmd := exec.Command("go", "build", "-o", "unreadline-test", "cmd/unreadline/main.go")
@@ -149,7 +157,7 @@ func TestUnreadlineNamedSessions(t *testing.T) {
 	// Clean up
 	cmd = exec.Command("./unreadline-test", "close", "-name", "test1")
 	cmd.Run() // Ignore errors
-	exec.Command("rm", "-rf", "/tmp/unreadline*").Run()
+	cleanupUnreadline()
 }
 
 func TestUnreadlineNewOutputTracking(t *testing.T) {

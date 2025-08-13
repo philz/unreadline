@@ -86,8 +86,9 @@ func printUsage() {
 	fmt.Println("  - Default session name is 'default'")
 	fmt.Println("  - Only one session per name allowed")
 	fmt.Println("  - 'get' shows only new output since last 'get' call")
-	fmt.Println("  - Session state stored in /tmp/unreadline-sessions/")
-	fmt.Println("  - Output logged to /tmp/unreadline-<session>-*.txt")
+	fmt.Printf("  - Session state stored in %s/\n", getSessionDir())
+	fmt.Printf("  - Output logged to %s/unreadline-<session>-*.txt\n", getTempPrefix())
+	fmt.Println("  - Set UNREADLINE_TMPDIR to override temp directory location")
 }
 
 func handleRun(sessionName string, args []string) {
@@ -147,9 +148,6 @@ func handleRun(sessionName string, args []string) {
 		fmt.Fprintf(os.Stderr, "Warning: failed to save session info: %v\n", err)
 	}
 
-	// Wait a moment for initial output
-	time.Sleep(300 * time.Millisecond)
-
 	// Read initial output
 	initialOutput := readNewOutput(sessionName)
 
@@ -169,7 +167,7 @@ func handleRun(sessionName string, args []string) {
 		fmt.Printf("   unreadline close -name %s        # Terminate session\n", sessionName)
 	}
 	fmt.Println()
-	fmt.Println("📋 unreadline keeps session state in /tmp/unreadline-sessions/")
+	fmt.Printf("📋 unreadline keeps session state in %s/\n", getSessionDir())
 	fmt.Println("📋 'get' only shows NEW output since your last 'get' call")
 
 	if initialOutput != "" {
@@ -259,7 +257,7 @@ func handleClose(sessionName string) {
 	os.Remove(sessionInfo.InputFIFO)
 	removeSessionInfo(sessionName)
 
-	fmt.Printf("🛑 Closed session '%s'\n", sessionName)
+	fmt.Printf("✅ Closed session '%s'\n", sessionName)
 }
 
 func handleList() {
@@ -409,7 +407,7 @@ func saveSessionInfo(info SessionInfo) error {
 }
 
 func loadSessionInfo(sessionName string) (*SessionInfo, error) {
-	path := filepath.Join("/tmp/unreadline-sessions", sessionName)
+	path := filepath.Join(getSessionDir(), sessionName)
 	file, err := os.Open(path)
 	if err != nil {
 		return nil, err
@@ -447,12 +445,12 @@ func loadSessionInfo(sessionName string) (*SessionInfo, error) {
 }
 
 func removeSessionInfo(sessionName string) {
-	path := filepath.Join("/tmp/unreadline-sessions", sessionName)
+	path := filepath.Join(getSessionDir(), sessionName)
 	os.Remove(path)
 }
 
 func listActiveSessions() []SessionInfo {
-	dir := "/tmp/unreadline-sessions"
+	dir := getSessionDir()
 	entries, err := os.ReadDir(dir)
 	if err != nil {
 		return nil
@@ -475,4 +473,27 @@ func isProcessAlive(pid int) bool {
 		return false
 	}
 	return process.Signal(syscall.Signal(0)) == nil
+}
+
+// getSessionDir returns the session directory, supporting multi-user setups
+func getSessionDir() string {
+	// Check for environment variable override
+	if dir := os.Getenv("UNREADLINE_TMPDIR"); dir != "" {
+		return filepath.Join(dir, "sessions")
+	}
+
+	// Default to user-specific directory
+	uid := os.Getuid()
+	return fmt.Sprintf("/tmp/unreadline-%d", uid)
+}
+
+// getTempPrefix returns the temp file prefix for this user
+func getTempPrefix() string {
+	// Check for environment variable override
+	if dir := os.Getenv("UNREADLINE_TMPDIR"); dir != "" {
+		return dir
+	}
+
+	// Default to /tmp
+	return "/tmp"
 }
