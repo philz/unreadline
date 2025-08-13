@@ -123,7 +123,7 @@ func (d *Daemon) handleRequest(req Request) Response {
 		d.shutdown()
 		return Response{Success: true, Message: "Daemon shutting down"}
 	default:
-		return Response{Success: false, Message: fmt.Sprintf("Unknown command: %s", req.Command)}
+		return Response{Success: false, Message: "Unknown command: " + req.Command}
 	}
 }
 
