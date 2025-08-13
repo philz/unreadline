@@ -1,34 +1,41 @@
 Concept:
 
-"aiwrap" wraps readline-esque programs such that an AI agent
+"unreadline" wraps readline-esque programs such that an AI agent
 can interact with them. For example,
 
-"aiwrap run python3" might return:
+"unreadline run python3" might return:
 
-Started python3 with id python3-1. 
-To interact, run "aiwrap write python3-1 <stmt>". 
-To see latest output, "aiwrap read python3-1". 
-To close, "aiwrap close python3-1"
-To inspect a history of output, see /tmp/aiwrap-python3-1-<random>.txt
-To see all aiwrap sessions, "aiwrap list"
+🚀 Started python3
+📝 Session: default
+📂 Output log: /tmp/unreadline-default-1234567890.txt
 
-Latest output:
-```
+💡 How to use:
+   unreadline put <input>    # Send input to the program
+   unreadline get           # Get new output
+   unreadline close         # Terminate session
+
+📋 unreadline keeps session state in /tmp/unreadline-sessions/
+📋 'get' only shows NEW output since your last 'get' call
+
+📤 Initial output:
 Python 3.13.5 (main, Jun 11 2025, 15:36:57) [Clang 17.0.0 (clang-1700.0.13.3)] on darwin
 Type "help", "copyright", "credits" or "license" for more information.
 >>>
-```
 
-Then, 'aiwrap write python3-1 "2+2"' should indicate that 
+Then, 'unreadline put "2+2"' followed by 'unreadline get' should show:
 
-```
+📥 New output from default:
+2+2
 4
 >>>
-```
 
-was printed out.
+Key features:
+- Uses "default" session by default, specify -name for multiple sessions
+- Only one session per name allowed (prevents conflicts)
+- 'get' shows only NEW output since last 'get' (not all output)
+- 'put' and 'get' instead of 'write' and 'read' (clearer intent)
 
-aiwrap allocates a pty, and backgrounds itself and the child process, and the
+unreadline allocates a pty, and backgrounds itself and the child process, and the
 python3 command thinks it's interacting with a (dumb) terminal.
 
 Implementation:
