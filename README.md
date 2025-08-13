@@ -1,8 +1,10 @@
 # unreadline
 
-`unreadline` makes readline-style programs accessible to automation by wrapping them with a clean, stateful interface.
+`unreadline` makes readline-style programs accessible to automation by wrapping them with a clean, 
+stateful interface.
 
-Perfect for AI agents, scripts, and automation tools that need to interact with interactive programs like REPLs, debuggers, shells, and command-line tools.
+Perfect for AI agents, scripts, and automation tools that need to interact with interactive 
+programs like REPLs, debuggers, shells, and command-line tools.
 
 ## Quick Start
 
