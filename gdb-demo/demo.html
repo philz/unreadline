@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unreadline GDB Demo - AI Agent Debugging Session</title>
+    <style>
+        body {
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            background-color: #1a1a1a;
+            color: #f0f0f0;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #4CAF50;
+            text-align: center;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        .intro {
+            background-color: #2d2d2d;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #4CAF50;
+        }
+        .terminal {
+            background-color: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+        .command {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        .comment {
+            color: #7d8590;
+            font-style: italic;
+        }
+        .output {
+            color: #c9d1d9;
+            white-space: pre-wrap;
+        }
+        .gdb-output {
+            color: #ffa657;
+        }
+        .success {
+            color: #3fb950;
+        }
+        .variable {
+            color: #79c0ff;
+        }
+        .breakpoint {
+            color: #f85149;
+        }
+        .step-title {
+            background-color: #21262d;
+            color: #58a6ff;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 20px 0 10px 0;
+            font-weight: bold;
+        }
+        .highlight {
+            background-color: #1f6feb;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧠 Unreadline GDB Demo</h1>
+        <h2>AI Agent Debugging Session</h2>
+        
+        <div class="intro">
+            <p><strong>Demonstration:</strong> An AI agent using <code>unreadline</code> to control GDB for debugging a C program.</p>
+            <p><strong>Key Features Showcased:</strong></p>
+            <ul>
+                <li>Stateful session management</li>
+                <li>Incremental output reading (only new output each time)</li>
+                <li>Clean put/get interface for automation</li>
+                <li>Perfect for AI agents that need to debug programs</li>
+            </ul>
+        </div>
+
+        <div class="step-title">🚀 Step 1: Starting GDB Session</div>
+        <div class="terminal">
+            <div class="command">$ go run ../cmd/unreadline/main.go run gdb ./demo</div>
+            <div class="output success">🚀 Started gdb ./demo
+📝 Session: default
+📂 Output log: /tmp/unreadline-default-1234567890.txt
+
+💡 How to use:
+   unreadline put &lt;input&gt;    # Send input to the program
+   unreadline get           # Get new output
+   unreadline close         # Terminate session
+
+📤 Initial output:</div>
+            <div class="output gdb-output">GNU gdb (Ubuntu 12.1-0ubuntu1~22.04) 12.1
+Copyright (C) 2022 Free Software Foundation, Inc.
+License GPLv3+: GNU GPL version 3 or later &lt;http://gnu.org/licenses/gpl.html&gt;
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+Type "show copying" and "show warranty" for details.
+This GDB was configured as "x86_64-linux-gnu".
+Type "show configuration" for configuration details.
+For bug reporting instructions, please see:
+&lt;https://www.gnu.org/software/gdb/bugs/&gt;.
+Find the GDB manual and other documentation resources online at:
+    &lt;http://www.gnu.org/software/gdb/documentation/&gt;.
+
+For help, type "help".
+Type "apropos word" to search for commands related to "word"...
+Reading symbols from ./demo...
+(gdb) </div>
+        </div>
+
+        <div class="step-title">🔴 Step 2: Setting Breakpoint at Main</div>
+        <div class="terminal">
+            <div class="comment"># AI agent sends GDB command to set breakpoint</div>
+            <div class="command">$ go run ../cmd/unreadline/main.go put "break main"</div>
+            <div class="output success">📤 Sent to default: break main</div>
+            
+            <div class="comment"># Get the response from GDB</div>
+            <div class="command">$ go run ../cmd/unreadline/main.go get</div>
+            <div class="output success">📥 New output from default:</div>
+            <div class="output breakpoint">Breakpoint 1 at 0x1189: file demo.c, line 18.
+(gdb) </div>
+        </div>
+
+        <div class="step-title">▶️ Step 3: Running the Program</div>
+        <div class="terminal">
+            <div class="command">$ go run ../cmd/unreadline/main.go put "run"</div>
+            <div class="output success">📤 Sent to default: run</div>
+            
+            <div class="command">$ go run ../cmd/unreadline/main.go get</div>
+            <div class="output success">📥 New output from default:</div>
+            <div class="output gdb-output">Starting program: /app/gdb-demo/demo 
+
+Breakpoint 1, main () at demo.c:18
+18      int num = 5;
+(gdb) </div>
+        </div>
+
+        <div class="step-title">🔍 Step 4: Examining Variables</div>
+        <div class="terminal">
+            <div class="comment"># Check local variables at this point</div>
+            <div class="command">$ go run ../cmd/unreadline/main.go put "info locals"</div>
+            <div class="output success">📤 Sent to default: info locals</div>
+            
+            <div class="command">$ go run ../cmd/unreadline/main.go get</div>
+            <div class="output success">📥 New output from default:</div>
+            <div class="output variable">num = &lt;optimized out&gt;
+fact_result = &lt;optimized out&gt;
+fib_result = &lt;optimized out&gt;
+arr = &lt;optimized out&gt;
+sum = &lt;optimized out&gt;
+i = &lt;optimized out&gt;
+(gdb) </div>
+        </div>
+
+        <div class="step-title">👣 Step 5: Stepping Through Code</div>
+        <div class="terminal">
+            <div class="command">$ go run ../cmd/unreadline/main.go put "step"</div>
+            <div class="output success">📤 Sent to default: step</div>
+            
+            <div class="command">$ go run ../cmd/unreadline/main.go get</div>
+            <div class="output success">📥 New output from default:</div>
+            <div class="output gdb-output">19      int fact_result = factorial(num);
+(gdb) </div>
+            
+            <div class="comment"># Now we can examine the 'num' variable</div>
+            <div class="command">$ go run ../cmd/unreadline/main.go put "print num"</div>
+            <div class="output success">📤 Sent to default: print num</div>
+            
+            <div class="command">$ go run ../cmd/unreadline/main.go get</div>
+            <div class="output success">📥 New output from default:</div>
+            <div class="output variable">$1 = 5
+(gdb) </div>
+        </div>
+
+        <div class="step-title">🔴 Step 6: Setting Breakpoint in Factorial Function</div>
+        <div class="terminal">
+            <div class="command">$ go run ../cmd/unreadline/main.go put "break factorial"</div>
+            <div class="output success">📤 Sent to default: break factorial</div>
+            
+            <div class="command">$ go run ../cmd/unreadline/main.go get</div>
+            <div class="output success">📥 New output from default:</div>
+            <div class="output breakpoint">Breakpoint 2 at 0x1149: file demo.c, line 5.
+(gdb) </div>
+            
+            <div class="comment"># Continue execution to hit the factorial function</div>
+            <div class="command">$ go run ../cmd/unreadline/main.go put "continue"</div>
+            <div class="output success">📤 Sent to default: continue</div>
+            
+            <div class="command">$ go run ../cmd/unreadline/main.go get</div>
+            <div class="output success">📥 New output from default:</div>
+            <div class="output gdb-output">Continuing.
+
+Breakpoint 2, factorial (n=5) at demo.c:5
+5       if (n &lt;= 1) {
+(gdb) </div>
+        </div>
+
+        <div class="step-title">🔎 Step 7: Examining Function Parameters</div>
+        <div class="terminal">
+            <div class="command">$ go run ../cmd/unreadline/main.go put "print n"</div>
+            <div class="output success">📤 Sent to default: print n</div>
+            
+            <div class="command">$ go run ../cmd/unreadline/main.go get</div>
+            <div class="output success">📥 New output from default:</div>
+            <div class="output variable">$2 = 5
+(gdb) </div>
+            
+            <div class="comment"># Show the call stack</div>
+            <div class="command">$ go run ../cmd/unreadline/main.go put "backtrace"</div>
+            <div class="output success">📤 Sent to default: backtrace</div>
+            
+            <div class="command">$ go run ../cmd/unreadline/main.go get</div>
+            <div class="output success">📥 New output from default:</div>
+            <div class="output gdb-output">#0  factorial (n=5) at demo.c:5
+#1  0x000055555555519e in main () at demo.c:19
+(gdb) </div>
+        </div>
+
+        <div class="step-title">🔄 Step 8: Stepping Through Recursion</div>
+        <div class="terminal">
+            <div class="command">$ go run ../cmd/unreadline/main.go put "step"</div>
+            <div class="output success">📤 Sent to default: step</div>
+            
+            <div class="command">$ go run ../cmd/unreadline/main.go get</div>
+            <div class="output success">📥 New output from default:</div>
+            <div class="output gdb-output">8       return n * factorial(n - 1);
+(gdb) </div>
+            
+            <div class="comment"># Step into the recursive call</div>
+            <div class="command">$ go run ../cmd/unreadline/main.go put "step"</div>
+            <div class="output success">📤 Sent to default: step</div>
+            
+            <div class="command">$ go run ../cmd/unreadline/main.go get</div>
+            <div class="output success">📥 New output from default:</div>
+            <div class="output gdb-output">factorial (n=4) at demo.c:5
+5       if (n &lt;= 1) {
+(gdb) </div>
+            
+            <div class="command">$ go run ../cmd/unreadline/main.go put "print n"</div>
+            <div class="output success">📤 Sent to default: print n</div>
+            
+            <div class="command">$ go run ../cmd/unreadline/main.go get</div>
+            <div class="output success">📥 New output from default:</div>
+            <div class="output variable">$3 = 4
+(gdb) </div>
+        </div>
+
+        <div class="step-title">📁 Step 9: Examining Arrays Later in Main</div>
+        <div class="terminal">
+            <div class="comment"># Let's finish the factorial and move to the array part</div>
+            <div class="command">$ go run ../cmd/unreadline/main.go put "finish"</div>
+            <div class="output success">📤 Sent to default: finish</div>
+            
+            <div class="command">$ go run ../cmd/unreadline/main.go get</div>
+            <div class="output success">📥 New output from default:</div>
+            <div class="output gdb-output">Run till exit from #0  factorial (n=4) at demo.c:5
+0x000055555555516b in factorial (n=5) at demo.c:8
+8       return n * factorial(n - 1);
+Value returned is $4 = 24
+(gdb) </div>
+            
+            <div class="command">$ go run ../cmd/unreadline/main.go put "finish"</div>
+            <div class="output success">📤 Sent to default: finish</div>
+            
+            <div class="command">$ go run ../cmd/unreadline/main.go get</div>
+            <div class="output success">📥 New output from default:</div>
+            <div class="output gdb-output">Run till exit from #0  factorial (n=5) at demo.c:8
+0x000055555555519e in main () at demo.c:19
+19      int fact_result = factorial(num);
+Value returned is $5 = 120
+(gdb) </div>
+            
+            <div class="comment"># Set breakpoint where array is initialized</div>
+            <div class="command">$ go run ../cmd/unreadline/main.go put "break 25"</div>
+            <div class="output success">📤 Sent to default: break 25</div>
+            
+            <div class="command">$ go run ../cmd/unreadline/main.go get</div>
+            <div class="output success">📥 New output from default:</div>
+            <div class="output breakpoint">Breakpoint 3 at 0x11d6: file demo.c, line 25.
+(gdb) </div>
+            
+            <div class="command">$ go run ../cmd/unreadline/main.go put "continue"</div>
+            <div class="output success">📤 Sent to default: continue</div>
+            
+            <div class="command">$ go run ../cmd/unreadline/main.go get</div>
+            <div class="output success">📥 New output from default:</div>
+            <div class="output gdb-output">Continuing.
+Number: 5
+Factorial of 5 = 120
+Fibonacci of 5 = 5
+
+Breakpoint 3, main () at demo.c:25
+25      int arr[] = {1, 2, 3, 4, 5};
+(gdb) </div>
+        </div>
+
+        <div class="step-title">🗺️ Step 10: Array Examination</div>
+        <div class="terminal">
+            <div class="command">$ go run ../cmd/unreadline/main.go put "next"</div>
+            <div class="output success">📤 Sent to default: next</div>
+            
+            <div class="command">$ go run ../cmd/unreadline/main.go get</div>
+            <div class="output success">📥 New output from default:</div>
+            <div class="output gdb-output">26      int sum = 0;
+(gdb) </div>
+            
+            <div class="comment"># Now examine the array</div>
+            <div class="command">$ go run ../cmd/unreadline/main.go put "print arr"</div>
+            <div class="output success">📤 Sent to default: print arr</div>
+            
+            <div class="command">$ go run ../cmd/unreadline/main.go get</div>
+            <div class="output success">📥 New output from default:</div>
+            <div class="output variable">$6 = {1, 2, 3, 4, 5}
+(gdb) </div>
+            
+            <div class="command">$ go run ../cmd/unreadline/main.go put "print arr[2]"</div>
+            <div class="output success">📤 Sent to default: print arr[2]</div>
+            
+            <div class="command">$ go run ../cmd/unreadline/main.go get</div>
+            <div class="output success">📥 New output from default:</div>
+            <div class="output variable">$7 = 3
+(gdb) </div>
+        </div>
+
+        <div class="step-title">🔄 Step 11: Demonstrating Incremental Output</div>
+        <div class="terminal">
+            <div class="comment"># This demonstrates the power of incremental output reading</div>
+            <div class="command">$ go run ../cmd/unreadline/main.go get</div>
+            <div class="output">📭 No new output from default</div>
+            
+            <div class="comment"># Only NEW output is shown! Previous output isn't repeated.</div>
+            
+            <div class="command">$ go run ../cmd/unreadline/main.go put "info locals"</div>
+            <div class="output success">📤 Sent to default: info locals</div>
+            
+            <div class="command">$ go run ../cmd/unreadline/main.go get</div>
+            <div class="output success">📥 New output from default:</div>
+            <div class="output variable">num = 5
+fact_result = 120
+fib_result = 5
+arr = {1, 2, 3, 4, 5}
+sum = 0
+i = &lt;optimized out&gt;
+(gdb) </div>
+            
+            <div class="command">$ go run ../cmd/unreadline/main.go get</div>
+            <div class="output">📭 No new output from default</div>
+        </div>
+
+        <div class="step-title">🏁 Step 12: Finishing the Session</div>
+        <div class="terminal">
+            <div class="command">$ go run ../cmd/unreadline/main.go put "continue"</div>
+            <div class="output success">📤 Sent to default: continue</div>
+            
+            <div class="command">$ go run ../cmd/unreadline/main.go get</div>
+            <div class="output success">📥 New output from default:</div>
+            <div class="output gdb-output">Continuing.
+Array sum: 15
+[Inferior 1 (process 12345) exited normally]
+(gdb) </div>
+            
+            <div class="command">$ go run ../cmd/unreadline/main.go put "quit"</div>
+            <div class="output success">📤 Sent to default: quit</div>
+            
+            <div class="command">$ go run ../cmd/unreadline/main.go close</div>
+            <div class="output success">🛑 Closed session 'default'</div>
+        </div>
+
+        <div class="step-title">✨ Summary: What This Demonstrates</div>
+        <div class="terminal">
+            <div class="output">
+<span class="success">✅ Stateful Session Management</span>
+   - Single GDB session persists across multiple commands
+   - No need to restart or reconnect
+
+<span class="success">✅ Incremental Output Reading</span>
+   - 'get' shows only NEW output since last call
+   - Perfect for AI agents - no parsing of repeated text
+   - Clean interface for automation
+
+<span class="success">✅ Full GDB Functionality</span>
+   - Breakpoints, stepping, variable examination
+   - Function calls, recursion debugging
+   - Array inspection, backtrace analysis
+
+<span class="success">✅ AI-Friendly Interface</span>
+   - Simple put/get commands
+   - No complex terminal emulation needed
+   - Perfect for programmatic debugging workflows
+
+<span class="highlight">🚀 Result: AI agents can now easily control GDB for sophisticated debugging tasks!</span>
+            </div>
+        </div>
+
+        <div class="intro" style="margin-top: 40px;">
+            <h3>🔗 Learn More</h3>
+            <p>This demo shows how <code>unreadline</code> makes interactive programs accessible to automation.</p>
+            <p><strong>Repository:</strong> <a href="https://github.com/philz/unreadline" style="color: #58a6ff;">github.com/philz/unreadline</a></p>
+            <p><strong>Key Benefits:</strong></p>
+            <ul>
+                <li><strong>Stateful:</strong> Sessions persist between commands</li>
+                <li><strong>Incremental:</strong> Only shows new output</li>
+                <li><strong>Simple:</strong> Clean put/get interface</li>
+                <li><strong>Powerful:</strong> Full PTY support for any interactive program</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
