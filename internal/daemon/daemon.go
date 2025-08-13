@@ -152,7 +152,7 @@ func (d *Daemon) handleRun(args []string) Response {
 		fmt.Sprintf("To see latest output, \"aiwrap read %s\".\n", sess.ID) +
 		fmt.Sprintf("To close, \"aiwrap close %s\"\n", sess.ID) +
 		fmt.Sprintf("To inspect a history of output, see %s\n", sess.OutputPath) +
-		fmt.Sprintf("To see all aiwrap sessions, \"aiwrap list\"\n\n")
+		"To see all aiwrap sessions, \"aiwrap list\"\n\n"
 
 	if output != "" {
 		data += fmt.Sprintf("Latest output:\n```\n%s```\n", output)
