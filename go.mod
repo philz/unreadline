@@ -1,4 +1,4 @@
-module aiwrap
+module github.com/philz/unreadline
 
 go 1.24.3
 

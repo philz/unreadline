@@ -12,13 +12,14 @@ socat pty,link=./pty,raw,echo=0 exec:"python3",pty,raw,echo=0 &
 ## Quick Start
 
 ```bash
-$ go run github.com/philz/unreadline/cmd/unreadline run python3
+$ go install github.com/philz/unreadline/cmd/unreadline
+$ unreadline run python3
 Started python3 (session: default)
 Python 3.12.3 (main, Jun 18 2025, 17:59:45) [GCC 13.3.0] on linux
 Type "help", "copyright", "credits" or "license" for more information.
 >>>
-$ go run cmd/unreadline/main.go put "2 + 2"
-$ go run cmd/unreadline/main.go get
+$ unreadline put "2 + 2"
+$ unreadline get
 2 + 2
 4
 >>>
