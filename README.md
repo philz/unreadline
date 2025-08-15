@@ -1,28 +1,22 @@
 # unreadline
 
-`unreadline` makes readline-style programs (e.g., REPLs and debuggers) accessible to programming agents
+`unreadline` makes readline-style programs (e.g., REPLs and debuggers) accessible to programming agents.
 
-Perfect for AI agents, scripts, and automation tools that need to interact with interactive 
-programs like REPLs, debuggers, shells, and command-line tools.
+It is very similar to [empty](https://github.com/ierton/empty) by Sergey Mironov,
+and with some elbow grease, you can use `socat` with
+
+```
+socat pty,link=./pty,raw,echo=0 exec:"python3",pty,raw,echo=0 &
+```
 
 ## Quick Start
 
 ```bash
-# Clone and run
-git clone git@github.com:philz/unreadline.git
-cd unreadline
-
-$ go run cmd/unreadline/main.go run python3
+$ go run github.com/philz/unreadline/cmd/unreadline run python3
 Started python3 (session: default)
 Python 3.12.3 (main, Jun 18 2025, 17:59:45) [GCC 13.3.0] on linux
 Type "help", "copyright", "credits" or "license" for more information.
 >>>
-**Perfect for:**
-- 🤖 AI agents that need to debug with GDB, explore with Python REPLs
-- 📜 Scripts automating interactive command-line tools  
-- 🔧 DevOps workflows with database CLIs, system shells
-- 🧪 Testing frameworks that need to control interactive programs
-# In another terminal:
 $ go run cmd/unreadline/main.go put "2 + 2"
 $ go run cmd/unreadline/main.go get
 2 + 2
@@ -31,15 +25,6 @@ $ go run cmd/unreadline/main.go get
 $ go run cmd/unreadline/main.go get
 # (no output - only shows new output since last get)
 ```
-
-## Another Demo
-
-See the GDB demo in [`gdb-demo/`](gdb-demo/) where an AI agent uses unreadline to:
-- Compile a C program
-- Start GDB debugging session
-- Set breakpoints and examine variables
-- Step through code execution
-
 
 ## Development
 
@@ -53,6 +38,9 @@ go test -v
 python3 unreadline_demo.py
 ```
 
+## Vibe coding?
+
+This was written with the assistance of the [Sketch Coding Assitant](https://sketch.dev).
 
 ## License
 
