@@ -148,31 +148,16 @@ func handleRun(sessionName string, args []string) {
 		fmt.Fprintf(os.Stderr, "Warning: failed to save session info: %v\n", err)
 	}
 
+	// Brief delay to capture initial output from interactive programs
+	time.Sleep(200 * time.Millisecond)
+
 	// Read initial output
 	initialOutput := readNewOutput(sessionName)
 
-	// Print nice startup message
-	fmt.Printf("🚀 Started %s\n", strings.Join(args, " "))
-	fmt.Printf("📝 Session: %s\n", sessionName)
-	fmt.Printf("📂 Output log: %s\n", outputPath)
-	fmt.Println()
-	fmt.Println("💡 How to use:")
-	if sessionName == "default" {
-		fmt.Println("   unreadline put <input>    # Send input to the program")
-		fmt.Println("   unreadline get           # Get new output")
-		fmt.Println("   unreadline close         # Terminate session")
-	} else {
-		fmt.Printf("   unreadline put -name %s <input>   # Send input\n", sessionName)
-		fmt.Printf("   unreadline get -name %s          # Get new output\n", sessionName)
-		fmt.Printf("   unreadline close -name %s        # Terminate session\n", sessionName)
-	}
-	fmt.Println()
-	fmt.Printf("📋 unreadline keeps session state in %s/\n", getSessionDir())
-	fmt.Println("📋 'get' only shows NEW output since your last 'get' call")
+	// Print simple startup message
+	fmt.Printf("Started %s (session: %s)\n", strings.Join(args, " "), sessionName)
 
 	if initialOutput != "" {
-		fmt.Println()
-		fmt.Println("📤 Initial output:")
 		fmt.Printf("%s", initialOutput)
 		if !strings.HasSuffix(initialOutput, "\n") {
 			fmt.Println()
@@ -208,7 +193,7 @@ func handlePut(sessionName string, args []string) {
 		os.Exit(1)
 	}
 
-	fmt.Printf("📤 Sent to %s: %s\n", sessionName, input)
+	// Silent success for put command
 }
 
 func handleGet(sessionName string) {
@@ -221,13 +206,13 @@ func handleGet(sessionName string) {
 	// Read only new output since last get
 	newOutput := readNewOutput(sessionName)
 	if newOutput != "" {
-		fmt.Printf("📥 New output from %s:\n", sessionName)
+		// Just show the output directly
 		fmt.Printf("%s", newOutput)
 		if !strings.HasSuffix(newOutput, "\n") {
 			fmt.Println()
 		}
 	} else {
-		fmt.Printf("📭 No new output from %s\n", sessionName)
+		// Silent when no output
 	}
 }
 
@@ -257,22 +242,18 @@ func handleClose(sessionName string) {
 	os.Remove(sessionInfo.InputFIFO)
 	removeSessionInfo(sessionName)
 
-	fmt.Printf("✅ Closed session '%s'\n", sessionName)
+	// Silent success for close
 }
 
 func handleList() {
 	sessions := listActiveSessions()
 	if len(sessions) == 0 {
-		fmt.Println("📭 No active sessions")
+		// Silent when no sessions
 		return
 	}
 
-	fmt.Println("📋 Active sessions:")
 	for _, session := range sessions {
-		fmt.Printf("   %s: %s (started %s)\n",
-			session.Name,
-			strings.Join(session.Command, " "),
-			session.CreatedAt)
+		fmt.Printf("%s\n", session.Name)
 	}
 }
 

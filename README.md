@@ -8,17 +8,28 @@ programs like REPLs, debuggers, shells, and command-line tools.
 ## Quick Start
 
 ```bash
-$ go get github.com/philz/unreadline/cmd/unreadline 
+# Clone and run
+git clone git@github.com:philz/unreadline.git
+cd unreadline
 
-$ unreadline run python3
-[TODO: insert stuff here]
-$ unreadline put "2 + 2"
-$ unreadline get
+$ go run cmd/unreadline/main.go run python3
+Started python3 (session: default)
+Python 3.12.3 (main, Jun 18 2025, 17:59:45) [GCC 13.3.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>>
+**Perfect for:**
+- 🤖 AI agents that need to debug with GDB, explore with Python REPLs
+- 📜 Scripts automating interactive command-line tools  
+- 🔧 DevOps workflows with database CLIs, system shells
+- 🧪 Testing frameworks that need to control interactive programs
+# In another terminal:
+$ go run cmd/unreadline/main.go put "2 + 2"
+$ go run cmd/unreadline/main.go get
 2 + 2
 4
 >>>
-$ unreadline get  
-$
+$ go run cmd/unreadline/main.go get
+# (no output - only shows new output since last get)
 ```
 
 ## Another Demo

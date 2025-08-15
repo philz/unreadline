@@ -55,14 +55,11 @@ func TestUnreadlineCommandLineInterface(t *testing.T) {
 	}
 
 	outputStr = string(output)
-	if !strings.Contains(outputStr, "🚀 Started echo hello") {
-		t.Error("Expected session start message with emoji")
+	if !strings.Contains(outputStr, "Started echo hello") {
+		t.Error("Expected session start message")
 	}
-	if !strings.Contains(outputStr, "📝 Session: default") {
+	if !strings.Contains(outputStr, "session: default") {
 		t.Error("Expected default session name")
-	}
-	if !strings.Contains(outputStr, "unreadline put <input>") {
-		t.Error("Expected usage instructions")
 	}
 
 	// Clean up
@@ -131,11 +128,8 @@ func TestUnreadlineNamedSessions(t *testing.T) {
 	}
 
 	outputStr := string(output)
-	if !strings.Contains(outputStr, "📝 Session: test1") {
+	if !strings.Contains(outputStr, "session: test1") {
 		t.Error("Expected named session")
-	}
-	if !strings.Contains(outputStr, "unreadline put -name test1") {
-		t.Error("Expected named session usage instructions")
 	}
 
 	// Give the session daemon time to start
@@ -153,7 +147,7 @@ func TestUnreadlineNamedSessions(t *testing.T) {
 
 	// Verify that the named session is listed (or accept that it cleaned up quickly)
 	if !strings.Contains(listOutput, "test1") {
-		if strings.Contains(listOutput, "No active sessions") {
+		if strings.TrimSpace(listOutput) == "" {
 			t.Log("Session cleaned up quickly - this is actually good behavior")
 		} else {
 			t.Error("Expected test1 session to be listed")
